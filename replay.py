@@ -32,7 +32,7 @@ import numpy as np
 from blocks import BLOCKS, N, SD
 
 HERE = Path(__file__).resolve().parent
-NAME = "PLoSOne-2024-PMC11081260-10.1371--journal.pone.0302931-enterprise-management-scores"
+NAME = "PMC11081260-enterprise-management-scores"
 sci = lambda d: "0" if d == 0 else f"{d:.2e}"      # published minus generated
 
 
