@@ -12,6 +12,10 @@
 Zhuolin Xiao. "Investigation on the strategy of business administration level of enterprises in the new economic environment". *PLOS ONE* 19(5): e0302931 (2024).
 DOI: [10.1371/journal.pone.0302931](https://doi.org/10.1371/journal.pone.0302931). Europe PMC: [PMC11081260](https://europepmc.org/article/PMC/PMC11081260).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The values are in "S1 File" (`pone.0302931.s001.xlsx`), the paper's data file. Its four sheets hold the data of Figs 8 to 11, 100 rows per column:
@@ -205,7 +209,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding statement). "This work was supported by the young innovative talents project in Guangdong Province in 2023 "Research on the High-quality Development Path of Qingyuan Chicken Industry from the Perspective of Industrial Integration" (Project NO. 2023WQNCX249)."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
