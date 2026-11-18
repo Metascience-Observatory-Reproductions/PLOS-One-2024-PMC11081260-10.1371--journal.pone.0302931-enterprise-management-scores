@@ -29,12 +29,48 @@ What the paper says: "In the study of enterprise data, questionnaire survey is u
 
 ## Finding
 
-The recipe in MATLAB (default generator; the numbers come from `blocks.py`):
+The complete program in MATLAB (default generator; the constants are those of `blocks.py`):
 
 ```matlab
-rng(0); z = randn(7000,1);
-x = 64 + 0.1*z(3501:3600);      % 图10, panel 10a Q1, column 1 (cells B2:B101), stream positions 3500-3599
-% ... 48 such blocks, each 100 values: a + 0.1*z(s+1:s+100)
+rng(0);                              % MATLAB's default generator, seed 0
+z = randn(7000, 1);                  % one stream; block starting at s uses z(s+1:s+100)
+sd = 0.1;                            % spread of every column
+
+% Each row: stream start s of columns 1, 2, 3, then a of columns 1, 2, 3.
+P = [
+   600  800 1000   0.72 0.68 0.70;   % 图8 8a Application
+   700  900 1100   0.64 0.68 0.66;   % 图8 8a audit
+  1200 1400 1600   0.58 0.54 0.56;   % 图8 8b Application
+  1300 1500 1700   0.47 0.46 0.45;   % 图8 8b audit
+  1800 2000 2200   0.57 0.61 0.62;   % 图9 9a
+  1900 2100 2300   0.71 0.76 0.75;   % 图9 9b
+  3500 3800 4100   64 57 68;         % 图10 10a Q1
+  3600 3900 4200   62 60 62;         % 图10 10a Q2
+  3700 4000 4300   66 63 65;         % 图10 10a Q3
+  4400 4700 5000   76 80 78;         % 图10 10B Q1
+  4500 4800 5100   79 75 77;         % 图10 10B Q2
+  4600 4900 5200   74 76 78;         % 图10 10B Q3
+  5300 5500 5700   11.2 12.4 12.2;   % 图11 11a Income
+  5400 5600 5800   4.2 46.0 4.8;     % 图11 11a Expenditure
+  5900 6100 6300   15.2 15.8 16.0;   % 图11 11b Income
+  6000 6200 6400   5.2 5.4 5.2];     % 图11 11b Expenditure
+
+% X(:, k) is one published column of 100 cells (rows 2-101 of its sheet);
+% columns 1-3 follow the first row of P, columns 4-6 the second row, up to columns 46-48 for the sixteenth.
+X = zeros(100, 48);
+for p = 1:16
+  for c = 1:3
+    s = P(p, c);                     % stream position of the first draw
+    a = P(p, 3 + c);                 % centre of the column
+    X(:, 3*(p-1) + c) = a + sd * z(s+1 : s+100);
+  end
+end
+
+sheet8  = X(:, 1:12);                % 图8:  8a Application, 8a audit, 8b Application, 8b audit
+sheet9  = X(:, 13:18);               % 图9:  9a, 9b
+sheet10 = X(:, 19:36);               % 图10: 10a Q1-Q3, 10B Q1-Q3
+sheet11 = X(:, 37:48);               % 图11: 11a Income, 11a Expenditure, 11b Income, 11b Expenditure
+printf('%d values generated\n', numel(X));
 ```
 
 - **Distribution.** Every block is `a + 0.1*z`, a normal distribution with standard deviation 0.1, whether the column holds complexity scores near 0.5, scores near 64 or amounts near 5 (the standard deviation of the printed columns is 0.085 to 0.111, checks 3). `a` takes values such as 0.72, 0.58, 64, 80, 11.2 and 46.0, listed in `blocks.py`.
