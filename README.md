@@ -244,4 +244,4 @@ octave --no-gui --quiet replay.m
 cd rngdetect_replay_kit && python replay.py
 ```
 
-**Funding stated** (Funding statement). "This work was supported by the young innovative talents project in Guangdong Province in 2023 "Research on the High-quality Development Path of Qingyuan Chicken Industry from the Perspective of Industrial Integration" (Project NO. 2023WQNCX249)."
+**Funding stated** (Funding). "This work was supported by the young innovative talents project in Guangdong Province in 2023 "Research on the High-quality Development Path of Qingyuan Chicken Industry from the Perspective of Industrial Integration" (Project NO. 2023WQNCX249)."
